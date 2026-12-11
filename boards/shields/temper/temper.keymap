@@ -13,15 +13,21 @@
 // Mac is the default. WIN is toggled from FUN and overlays the Windows-specific
 // keys; WIN_NAV / WIN_SYM / WIN_FUN activate automatically together with WIN.
 // The toggle is not persisted: after a reset or deep sleep the board is in Mac mode.
+//
+// QWERTY is the default alpha layout. CMK (Colemak-DH) is toggled from FUN and
+// replaces only the 30 alpha keys, so it combines freely with WIN. It must sit
+// above WIN: combos follow the highest active layer, and that is how the QWERTY
+// and Colemak-DH combo sets are told apart. Not persisted either.
 #define DEFAULT 0
 #define WIN 1
-#define NUM 2
-#define NAV 3
-#define WIN_NAV 4
-#define SYM 5
-#define WIN_SYM 6
-#define FUN 7
-#define WIN_FUN 8
+#define CMK 2
+#define NUM 3
+#define NAV 4
+#define WIN_NAV 5
+#define SYM 6
+#define WIN_SYM 7
+#define FUN 8
+#define WIN_FUN 9
 
 
 # define ______ &trans
@@ -89,6 +95,11 @@
         combos {
         compatible = "zmk,combos";
 
+        // Combos are positional and fire on the highest active layer. The QWERTY
+        // set lives on DEFAULT/WIN; while CMK is on only the combos that list CMK
+        // are active. Colemak-DH puts its most common rolls on the home row
+        // (N+E, S+T), so å and ä move to rarely rolled pairs there, and
+        // backspace and enter have no combo (use the NAV layer).
         combo_u_i_to_aring {
             timeout-ms = <50>;
             bindings = <&kp SV_A_RING>;
@@ -101,11 +112,12 @@
             key-positions = <16 17>;
             layers = <DEFAULT WIN>;
         };
+        // M + , on QWERTY, H + , on Colemak-DH.
         combo_m_comma_to_oumlaut{
             timeout-ms = <50>;
             bindings = <&kp SV_O_UMLAUT>;
             key-positions = <26 27>;
-            layers = <DEFAULT WIN>;
+            layers = <DEFAULT WIN CMK>;
         };
         combo_backspace {
             timeout-ms = <50>;
@@ -118,6 +130,18 @@
             bindings = <&kp RET>;
             key-positions = <22 23>;
             layers = <DEFAULT WIN>;
+        };
+        combo_cmk_u_y_to_aring {
+            timeout-ms = <50>;
+            bindings = <&kp SV_A_RING>;
+            key-positions = <7 8>;
+            layers = <CMK>;
+        };
+        combo_cmk_comma_dot_to_aumlaut {
+            timeout-ms = <50>;
+            bindings = <&kp SV_A_UMLAUT>;
+            key-positions = <27 28>;
+            layers = <CMK>;
         };
     };
 
@@ -178,6 +202,20 @@
         ______        ______        ______        ______        ______            ______        ______        ______        ______        ______
 // ╰─────────────┴─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┴─────────────╯
                                   &kp LCTRL       ______        ______            ______        ______        ______
+//                             ╰─────────────┴─────────────┴─────────────╯   ╰─────────────┴─────────────┴─────────────╯
+                        >;
+                };
+
+                colemak_layer {
+                        bindings = <
+// ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
+       &kp SV_Q     &kp SV_W      &kp SV_F      &kp SV_P      &kp SV_B          &kp SV_J       &kp SV_L     &kp SV_U      &kp SV_Y     &minus_under
+// ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
+       &kp SV_A     &kp SV_R      &kp SV_S      &kp SV_T      &kp SV_G          &kp SV_M       &kp SV_N     &kp SV_E      &kp SV_I      &kp SV_O
+// ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
+       &kp SV_Z     &kp SV_X      &kp SV_C      &kp SV_D      &kp SV_V          &kp SV_K       &kp SV_H     &comma_semi   &dot_colon    &qmrk_excl
+// ╰─────────────┴─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┴─────────────╯
+                                    ______        ______        ______            ______        ______        ______
 //                             ╰─────────────┴─────────────┴─────────────╯   ╰─────────────┴─────────────┴─────────────╯
                         >;
                 };
@@ -259,7 +297,7 @@
 // ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
      &kp LG(LC(LS(N4))) &kp C_MUTE    &kp C_VOL_DN  &kp C_VOL_UP  &out OUT_USB       &tog WIN       &kp F7        &kp F8        &kp F9       &kp F12
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-     &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4         ______        &kp F4        &kp F5        &kp F6       &kp F11
+     &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4        &tog CMK       &kp F4       &kp F5        &kp F6       &kp F11
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
       &bt BT_CLR    &kp C_PREV     &kp C_PP     &kp C_NEXT   &out OUT_BLE         ______        &kp F1        &kp F2        &kp F3       &kp F10
 // ╰─────────────┴─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┴─────────────╯
