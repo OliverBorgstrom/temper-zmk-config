@@ -65,6 +65,34 @@ layers:
     - {t: ▽, type: trans}
     - {t: ▽, type: trans}
     - {t: ▽, type: trans}
+  colemak:
+  - - SV Q
+    - SV W
+    - SV F
+    - SV P
+    - SV B
+    - SV J
+    - SV L
+    - SV U
+    - SV Y
+    - {t: SV MINUS, s: SV UNDER}
+  - [SV A, SV R, SV S, SV T, SV G, SV M, SV N, SV E, SV I, SV O]
+  - - SV Z
+    - SV X
+    - SV C
+    - SV D
+    - SV V
+    - SV K
+    - SV H
+    - {t: SV COMMA, s: SV SEMI}
+    - {t: SV DOT, s: SV COLON}
+    - {t: SV QMARK, s: SV EXCL}
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
   num:
   - - {t: ▽, type: trans}
     - {t: ▽, type: trans}
@@ -250,7 +278,7 @@ layers:
     - {t: BT, h: '2'}
     - {t: BT, h: '3'}
     - {t: BT, h: '4'}
-    - {t: ▽, type: trans}
+    - {t: colemak, h: toggle}
     - F4
     - F5
     - F6
@@ -317,10 +345,16 @@ combos:
   l: [default, win]
 - p: [26, 27]
   k: SV O UMLAUT
-  l: [default, win]
+  l: [default, win, colemak]
 - p: [12, 13]
   k: {t: ⌫, s: ⌦}
   l: [default, win]
 - p: [22, 23]
   k: RET
   l: [default, win]
+- p: [7, 8]
+  k: SV A RING
+  l: [colemak]
+- p: [27, 28]
+  k: SV A UMLAUT
+  l: [colemak]
